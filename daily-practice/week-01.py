@@ -66,3 +66,32 @@
 
 
 
+## Source:  MIT PYTHON LECTURE 19| Q4
+## Question: ITERATE OVER DIC OR LIST WHILE YOU USE A CLASS OBJECT 
+#💡 WHEN YOUR LSIT OR DIC ELEMENT ARE CLASS OBJECTS THEN  YOU CAN NOT PRINT LIST DIC DIRECTLY 
+# YOU HAVE TO ITERATE OVER THEIR ELEMENT
+
+def animal_dict(L):
+    """ L is a list
+    Returns a dict, d, mappping an int to an Animal object. 
+    A key in d is all non-negative ints, n, in L. A value 
+    corresponding to a key is an Animal object with n as its age. """
+    d = {}
+    for n in L:
+        if type(n) == int and n >= 0:
+            d[n] = Animal(n)
+    return d
+
+L = [2,5,'a',-5,0]
+animals = animal_dict(L)
+
+# print(animals)
+# above prints {2: <__main__.Animal object at 0x00000199AFF350A0>, 
+#               5: <__main__.Animal object at 0x00000199AFF35A30>, 
+#               0: <__main__.Animal object at 0x00000199AFF35D00>}
+
+# for n,a in animals.items():   
+#     print(f'key {n} with val {a}')
+# loop above prints animal:None:2 
+#                   animal:None:5 
+#                   animal:None:0

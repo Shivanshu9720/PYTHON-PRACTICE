@@ -95,3 +95,37 @@ animals = animal_dict(L)
 # loop above prints animal:None:2 
 #                   animal:None:5 
 #                   animal:None:0
+
+
+## Source:  MIT PYTHON LECTURE | Q5
+## Question:REVERS THE LIST ON TOP OR BOTTOM LEVEL:
+
+# REVERSE THE LIST ON TOP LEVEL ONLY 
+
+def reverse_list(L):
+    if len(L) == 1:
+        return L
+    else:
+        return reverse_list(L[1:]) + [L[0]]
+
+print(reverse_list([1,2,3,4,5,6]))
+
+# REVERSING THE LIST ON DEEP LEVEL 
+# REMEMBER WHEN EVER YOU SEE A LIST YOU APPLY DEE_REV BECAUSE IT REVERSE THE LIST THATS IT WORK : 
+def deep_rev(L):
+    if len(L) == 1:
+        if type(L[0]) != list :
+            return L
+
+        else:
+            return deep_rev(L[0])
+
+    else :
+        if type(L[0])!= list :
+            return deep_rev(L[1:]) + [L[0]]
+
+        else :
+            return deep_rev(L[1:]) + deep_rev(L[0])
+
+L = [1,2,3,[6,8], 3,[9,4]]
+print(deep_rev(L))

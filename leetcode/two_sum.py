@@ -18,17 +18,19 @@ class Solution:
                 return [seen[target - n], i]
             seen[n] = i # storing the num:index to see in future
 
-# print(Solution().twoSum([2, 7, 11, 15], 9))
+print(Solution().twoSum([2, 7, 11, 15], 9))
 
-# second way but TC in O(n2)
+
+
+# SECOND WAY but TC in O(n2)📌
 # indexing like i + i+1 
 # [2,11,7,15]
 #  0 1  2  3   || 0+1...0+3 then 1+2..1+3 then 2+3 
-class Solution:
-    def twoSum(self, nums, target) :
-        for j in range(len(nums)): # j = 0,1,2,3,
-            for i in range(j+1,len(nums)):  # (i is always j + 1)0+1...0+3 then 1+2..1+3 then 2+3 
-                if nums[j]+nums[i] == target:
-                    return [j,i]
+# class Solution:
+#     def twoSum(self, nums, target) :
+#         for j in range(len(nums)): # j = 0,1,2,3,
+#             for i in range(j+1,len(nums)):  # (i is always j + 1)0+1...0+3 then 1+2..1+3 then 2+3 
+#                 if nums[j]+nums[i] == target:
+#                     return [j,i]
 
-print(Solution().twoSum([2, 7, 11, 15], 9))
+# print(Solution().twoSum([2, 7, 11, 15], 9))

@@ -41,6 +41,8 @@
 
 #  print(max_subarray_sum_size([4,2,1,-9,8,4,3],3))
 
+#------------------------------------------------------------------------------------------------------------------
+
 # # 🚨FOR MAX PRODUCT :
 # # CLASSICAL WAY JUST APPEND K ELEMENT IN SUBARRY EACH TIME AND SLIDE IT OVER ARRY TAKE O(nk) TC 
 # # OPTIMIZED VERSION :
@@ -80,6 +82,7 @@
 
 # print(subarray_size_target([2,3,2,2,3,1,3,8,5,0,2,4],7,3))
 
+#------------------------------------------------------------------------------------------------------------------
 
 
 ## QUESTION 2 :
@@ -111,8 +114,43 @@
 
 # print(has_substring_anagram('greyhound', 'hoy'))
 
+#------------------------------------------------------------------------------------------------------------------
+## QUESTION 3:
+## 🚨WHAT IF YOUR STRING HAS REPETATIVE LETTER AND ALOS ANAGRAN HAS THIS LIKE 'gattactat' AND 'att' SO IF YOU USE 
+## HERE SETS BECAUSE IT CONTAIN QUNIQUE CHARACTER SO IT CONVET set('att') into {a,t} AND set('gattactat') into {'g','a','t','c'} THIS IS PROBLEM WITH SET
+## INSTANT OF SET WE USE IDEA OF HASH MAP 💡 {key:value} --> {letter:no of time occur }
+## HERE WE USE BUILD IN FUNCTION 'counter' IT IS LIKE A DICTIONARY WITH SOME FEATURE:
 
 
+##from collections import Counter
+## counts = Counter("banana")
+## print(counts)
+# # Output: Counter({'a': 3, 'n': 2, 'b': 1}) 
+## print(counts['a'])  # Output: 3
+# #print(counts['z'])  # Output: 0 (Missing key par error nahi deta, 0 deta hai)
 
+# STRING = 'gattactat' and anagram = 'att'
+# IDEA IS SIMPLE FIRST WINDOW HAS {'g':1,'a':1,'t':1} --> {'g':0,'a':1,'t':2}
+# SIMPLE REMOVE THE TAILLER ELEMENT 'g' MEANS THATS OCCOURANCE AND ADD LEADING ELEMENT LIKE 't' INC ITS OCCURANCE VALE 
+# TC IS FOR LOOP / WINDOW SLIDING n AND FOR COMPAIRING DIC k SO O(nk)
+
+from collections import Counter
+def count_substring_anagram(s,anagram):
+    anagram_counter = Counter(anagram) # {key:value}
+    #print(anagram_counter)
+    window_counter = Counter(s[:len(anagram)])# {key:value} // len(angram) is k 
+    num_matches = 1 if anagram_counter == window_counter else 0
+    for i in range (len(s)-len(anagram)): # COST O(n)
+        tailing_char = s[i] # string slicing 
+        leading_char = s[i+len(anagram)] # s[i+k]
+        window_counter[tailing_char] -=1 # dic_name[key] give value --> value -1 :
+        window_counter[leading_char] +=1
+        if window_counter == anagram_counter: # COST O(k)
+            num_matches +=1
+
+    return num_matches
+
+print(count_substring_anagram('gattactat','att'))
+#------------------------------------------------------------------------------------------------------------------
 
 # VARIABLE SLIDE WINDOW:

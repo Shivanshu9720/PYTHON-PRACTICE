@@ -119,7 +119,7 @@
 ## 🚨WHAT IF YOUR STRING HAS REPETATIVE LETTER AND ALOS ANAGRAN HAS THIS LIKE 'gattactat' AND 'att' SO IF YOU USE 
 ## HERE SETS BECAUSE IT CONTAIN QUNIQUE CHARACTER SO IT CONVET set('att') into {a,t} AND set('gattactat') into {'g','a','t','c'} THIS IS PROBLEM WITH SET
 ## INSTANT OF SET WE USE IDEA OF HASH MAP 💡 {key:value} --> {letter:no of time occur }
-## HERE WE USE BUILD IN FUNCTION 'counter' IT IS LIKE A DICTIONARY WITH SOME FEATURE:
+## HERE WE USE BUILD IN FUNCTION 'counter' IT IS LIKE A DICTIONARY WITH SOME FEATURE , TELLS ABOUT LETTER FREQUNCE:
 
 
 ##from collections import Counter
@@ -129,28 +129,50 @@
 ## print(counts['a'])  # Output: 3
 # #print(counts['z'])  # Output: 0 (Missing key par error nahi deta, 0 deta hai)
 
-# STRING = 'gattactat' and anagram = 'att'
-# IDEA IS SIMPLE FIRST WINDOW HAS {'g':1,'a':1,'t':1} --> {'g':0,'a':1,'t':2}
-# SIMPLE REMOVE THE TAILLER ELEMENT 'g' MEANS THATS OCCOURANCE AND ADD LEADING ELEMENT LIKE 't' INC ITS OCCURANCE VALE 
-# TC IS FOR LOOP / WINDOW SLIDING n AND FOR COMPAIRING DIC k SO O(nk)
+# # STRING = 'gattactat' and anagram = 'att'
+# # IDEA IS SIMPLE FIRST WINDOW HAS {'g':1,'a':1,'t':1} --> {'g':0,'a':1,'t':2}
+# # SIMPLE REMOVE THE TAILLER ELEMENT 'g' MEANS THATS OCCOURANCE AND ADD LEADING ELEMENT LIKE 't' INC ITS OCCURANCE VALE 
+# # TC IS FOR LOOP / WINDOW SLIDING n AND FOR COMPAIRING DIC k SO O(nk)
 
-from collections import Counter
-def count_substring_anagram(s,anagram):
-    anagram_counter = Counter(anagram) # {key:value}
-    #print(anagram_counter)
-    window_counter = Counter(s[:len(anagram)])# {key:value} // len(angram) is k 
-    num_matches = 1 if anagram_counter == window_counter else 0
-    for i in range (len(s)-len(anagram)): # COST O(n)
-        tailing_char = s[i] # string slicing 
-        leading_char = s[i+len(anagram)] # s[i+k]
-        window_counter[tailing_char] -=1 # dic_name[key] give value --> value -1 :
-        window_counter[leading_char] +=1
-        if window_counter == anagram_counter: # COST O(k)
-            num_matches +=1
+# from collections import Counter
+# def count_substring_anagram(s,anagram):
+#     anagram_counter = Counter(anagram) # {key:value} COST O(k)
+#     #print(anagram_counter)
+#     window_counter = Counter(s[:len(anagram)])# {key:value} // len(angram) is k COST O(k)
+#     num_matches = 1 if anagram_counter == window_counter else 0 # COST O(k)
+#     for i in range (len(s)-len(anagram)): # COST O(n)
+#         tailing_char = s[i] # string slicing 
+#         leading_char = s[i+len(anagram)] # s[i+k]
+#         window_counter[tailing_char] -=1 # dic_name[key] give value --> value -1 :
+#         window_counter[leading_char] +=1
+#         if window_counter == anagram_counter: # COST O(k)
+#             num_matches +=1
 
-    return num_matches
+#     return num_matches
 
-print(count_substring_anagram('gattactat','att'))
+# print(count_substring_anagram('gattactat','att'))
 #------------------------------------------------------------------------------------------------------------------
 
-# VARIABLE SLIDE WINDOW:
+## VARIABLE SLIDING WINDOW:
+## SLIDING WINDOW PROBLEM ALWAYS USE SUBSTRING OR SUBARRAY AND IN VARIABLE SIZE WINDOW PROBLEM NEVER SAID ANYTHING ABOUT WINDOW SIZE
+## WE USE TWO POINTERS BUT THEY TRAVELLS ON ARRAY ONLY ONE TIME THEY, CAN'T REVERSE AND RESET 
+## BOTH POINTER START AT INDEX ZERO AND END POINTER MOVE BY FOOR LOOP , IT STOP WHEN END POINTER REACHED AT LAST ELEMENT..
+## A WHILE LOOP USE TO REMOVES ELEMENT AND THE WHILE LOOP RUNS TILL CONSTRAINT
+
+
+## 🚨PROBLEM 1: "GIVEN NUMS = [3,1,4,5,2,1,7,5] , AND target = 10 , CONSTRAIN IS LIST CONTAIN NON NEGATIVE NUMBERS, RETURN THE INDEX OF NUMBER WHEN SUBARRY SUM = TARGET"
+## 💡LOGIC: WE START BOTH POINTER AT INDEX ZERO AND WHILE OUR SUM IS LESS THAN TARGET WE MOVE OUT END POINTER BECAUSE WE NEED TO INC THE WINDOW SIZE
+##           WHEN OUR SUM IS MORE THAN TARGET IT MEAN WE HAVE TO SRINK THE WINDOW SO MOVE OUR START POINTER , REMOVING OF ELEMENT
+
+def find_subarry_target_sum(nums,target_sum):
+    start = 0
+    window_sum = 0
+    for end in range(len(nums)): # end pointer gets value 0,1,2,3,4...len(nums)-1:
+        window_sum += nums[end] # expanding our windwo by adding elements:
+        while(window_sum>target_sum):#removing elements , srinking the window size:
+            window_sum -=nums[start]
+            start+=1
+        if window_sum == target_sum:
+            return (start,end)
+
+print(find_subarry_target_sum([3,1,4,5,2,1,7,5],10))

@@ -24,7 +24,7 @@ This repository documents my learning journey through Python fundamentals, MIT c
 
 ## 📚 Learning Resources
 
-- **MIT 6.0001 / 6.000L** – Python programming and computational thinking.
+- **MIT 6.0006 / 6.000L** – Python programming and computational thinking.
 - **LeetCode** – Algorithmic problem-solving practice.
 - **HackerRank** – Programming exercises and challenges.
 - **Self-practice** – Regular coding exercises and experimentation.

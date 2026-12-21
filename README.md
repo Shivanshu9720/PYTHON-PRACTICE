@@ -20,7 +20,7 @@ This repository documents my learning journey through Python fundamentals, MIT c
 | `daily-practice/` | Daily Python exercises and coding practice. |
 | `hackerrank/` | Solutions to HackerRank programming problems. |
 | `leetcode/` | Solutions to LeetCode problems. |
-| `mit-6.000L/` | MIT course lectures, exercises and problem-solving practice. |
+| `mit-6.000L AND mit-6.006/` | MIT course lectures, exercises and problem-solving practice. |
 
 ## 📚 Learning Resources
 
